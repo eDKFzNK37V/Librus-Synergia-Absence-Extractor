@@ -1,4 +1,4 @@
-**Librus Synergia Absence Extractor**
+## **Librus Synergia Absence Extractor** # Vibecoded
 
 English | [Polish](README.pl.md)
 
