@@ -1,92 +1,95 @@
-## **Librus Synergia Absence Extractor** # Vibecoded
+**Librus Synergia Absence Extractor** # Vibecoded
 
-Polski[README.md] | English
+Polski | [English](README.en.md)
 
-This project automates the extraction of non-justified absences (NU) from the Librus Synergia portal using Playwright and Python. It logs in to the portal, navigates to the attendance page, parses absence data, and saves the results to a file. Optionally, it generates a ready-to-send mail body for absence justification.
+Ten projekt automatyzuje proces pozyskiwania danych dotyczących nieuzasadnionych nieobecności (NU) z portalu Librus Synergia przy użyciu biblioteki Playwright i języka Python. Loguje się do portalu, przechodzi do strony obecności, analizuje dane dotyczące nieobecności i zapisuje wyniki do pliku. Opcjonalnie generuje gotową do wysłania treść wiadomości e-mail służącą do uzasadnienia nieobecności.
 
 
-You can skip installation process by using dedicated `.bat` files:
+Można pominąć proces instalacji, korzystając z dedykowanych plików `.bat`:
 
 `First time use.bat`
 
 `Repetetive use after installation.bat`
 
 
-**Features**
+**Funkcje**
 
-- Automated login to Librus Synergia via Playwright
+- Zautomatyzowane logowanie do Librus Synergia za pomocą biblioteki Playwright
 
-- Extraction of NU (non-justified absences) per date
+- Pobieranie danych dotyczących nieusprawiedliwionych nieobecności (NU) według daty
 
-- Saves results to a tab-separated file
+- Zapisywanie wyników do pliku rozdzielanego tabulatorami
 
-- Generates a compact mail body for absence justification:
+- Generuje zwięzłą treść wiadomości e-mail z uzasadnieniem nieobecności:
 ```
 Dzień dobry,
 Proszę o usprawiedliwienie moich nieobecności z dnia:
-Absences in form of (DD.MM)  roku pańskiego (Current year).
+Nieobecności w formacie (DD.MM)  roku pańskiego (bieżący rok).
 
 Z wyrazami szacunku
---signer
+--podpisujący
 ```
-- CLI interface with customizable output and signature
+- Interfejs CLI z możliwością dostosowania treści wyjściowej i podpisu
 
-**Requirements**
+**Wymagania**
 
 - Python 3.8+
 
-- git 2.51.0+ (for clone repository command, if you doens't have git, use the button for download)
+- git 2.51.0+ (do polecenia klonowania repozytorium; jeśli nie masz git, użyj przycisku do pobrania)
 
-**Instalation guide**
-Clone the repository:
+**Instrukcja instalacji**
+Sklonuj repozytorium:
 ```
 git clone https://github.com/eDKFzNK37V/Librus-Synergia-Absence-Extractor.git
 
 ```
 
-or download it by hand [here](https://github.com/eDKFzNK37V/Librus-Synergia-Absence-Extractor/archive/refs/heads/dekstop-version.zip), extract it and then enter the command prompt in directory of extracted folder.
+lub pobierz plik ręcznie [tutaj](https://github.com/eDKFzNK37V/Librus-Synergia-Absence-Extractor/archive/refs/heads/dekstop-version.zip), rozpakuj go, a następnie przejdź do katalogu rozpakowanego folderu w wierszu poleceń.
 
-Create and run a virtual enviorament inside a cloned repository directory:
+Utwórz i uruchom środowisko wirtualne w katalogu sklonowanego repozytorium:
 ```
 python -m venv .venv
 .venv\Scripts\Activate
 ```
-Instal dependencies (in activated VE):
+Zainstaluj zależności (w aktywowanym środowisku wirtualnym):
 ```
 pip install -r requirements.txt
 ```
-Run the script with use of arguments described bellow:
+Uruchom skrypt, używając argumentów opisanych poniżej:
 ```
-python absence-extractor.py --user YOUR_LOGIN --password YOUR_PASSWORD --signer "Your Name and Surname" 
+python absence-extractor.py --user TWOJA_NAZWA_UŻYTKOWNIKA --password TWOJE_HASŁO --signer „Twoje imię i nazwisko” 
 
 ```  
 
-**Arguments:**
+**Argumenty:**
 
-- `--user` _(required)_: Your Librus login
+- `--user` _(wymagane)_: Twoja nazwa użytkownika w Librus
 
-- `--password` _(required)_: Your Librus password 
+- `--password` _(wymagane)_: Twoje hasło w Librus 
 
-- `--out`: Output file for NU days (default: `nu_days.txt`) 
+- `--out`: Plik wyjściowy zawierający liczbę dni nieobecności (domyślnie: `nu_days.txt`) 
 
-- `--skip-mail`: Mail
+- `--skip-mail`: Wiadomość e-mail
 
-- `--mail-out`: Output file for mail body (default: `usprawiedliwienie.txt`) 
+- `--mail-out`: Plik wyjściowy zawierający treść wiadomości e-mail (domyślnie: `usprawiedliwienie.txt`) 
   
-- `--headful`: Show browser window (for debugging)
+- `--headful`: Wyświetl okno przeglądarki (do debugowania)
 
-- `--signer` _(required if --skip-mail is not present)_: Name to use in mail signature (required) 
+- `--signer` _(wymagane, jeśli nie podano opcji --skip-mail)_: Nazwa do użycia w podpisie wiadomości e-mail (wymagane) 
 
-**Output**
+**Wynik**
 
-- `nu_days.txt`: Tab-separated list of dates and NU counts (only if NU > 0)
+- `nu_days.txt`: Lista dat i liczb dni NU rozdzielonych tabulatorami (tylko jeśli NU > 0)
 
-- `usprawiedliwienie.txt`: Polish mail body for absence justification```sh
+- `usprawiedliwienie.txt`: Treść wiadomości e-mail w języku polskim zawierająca uzasadnienie nieobecności```sh
 
-**Notes**
-- This script uses Playwright to automate browser actions. The first run may require browser installation.
-- For best results, use a dedicated virtual environment.
-- The script is intended for educational/personal use. Do not share your credentials.
+**Uwagi**
+- Ten skrypt wykorzystuje bibliotekę Playwright do automatyzacji działań przeglądarki. Pierwsze uruchomienie może wymagać instalacji przeglądarki.
+- Aby uzyskać najlepsze wyniki, należy korzystać z dedykowanego środowiska wirtualnego.
+- Skrypt jest przeznaczony do użytku edukacyjnego/osobistego. Nie udostępniaj swoich danych logowania.
 
-**License**
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+**Licencja**
+Ten projekt jest objęty licencją MIT. Szczegółowe informacje znajdują się w pliku [LICENSE](LICENSE).
+
+
+Przetłumaczono z DeepL.com (wersja darmowa)
