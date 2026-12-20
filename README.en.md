@@ -1,6 +1,6 @@
 ## **Librus Synergia Absence Extractor** # Vibecoded
 
-Polski[README.md] | English
+[Polski](README.md) | English
 
 This project automates the extraction of non-justified absences (NU) from the Librus Synergia portal using Playwright and Python. It logs in to the portal, navigates to the attendance page, parses absence data, and saves the results to a file. Optionally, it generates a ready-to-send mail body for absence justification.
 
